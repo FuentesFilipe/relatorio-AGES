@@ -48,9 +48,9 @@ Figuras~\ref{fig:db-concept2} e~\ref{fig:db-logic}, respectivamente.
 Além das tabelas de usuários e postagens, foram criadas tabelas para devocionais, videoaulas, comentários e eventos. A tabela de eventos armazenava itens que seriam exibidos no aplicativo, como encontros e palestras. Já a tabela de comentários armazenava as manifestações dos usuários nas videoaulas.
 
 \subsection{Arquitetura Utilizada}
-A estrutura arquitetural do projeto é baseada no design de interação entre componentes distintos. Uma parte do sistema atua como requisitante de serviços ou recursos (o \textit{frontend}, ou cliente), enquanto outra é responsável por processar essas solicitações e fornecer as respostas correspondentes (a API, ou servidor).
+A estrutura arquitetural do projeto foi baseada no design de interação entre componentes distintos. Uma parte do sistema atuava como requisitante de serviços ou recursos (o \textit{frontend}, ou cliente), enquanto outra era responsável por processar essas solicitações e fornecer as respostas correspondentes (a API, ou servidor).
 
-A API do projeto Soul Amada é executada em um contêiner Docker hospedado em uma instância \ac{ec2} dentro de uma \ac{vpc} privada, com comunicação direta com o banco de dados da aplicação. O \textit{backend} utiliza o Supabase, uma solução escalável e autogerenciada, para armazenar os dados de forma eficiente.
+A API do projeto Soul Amada era executada em um contêiner Docker hospedado em uma instância \ac{ec2} dentro de uma \ac{vpc} privada, com comunicação direta com o banco de dados da aplicação. O \textit{backend} utilizava o Supabase, uma solução escalável e autogerenciada, para armazenar os dados de forma eficiente.
 
 Para o armazenamento de arquivos, um bucket do S3 foi integrado, simplificando o gerenciamento de dados pela API. Além disso, um API Gateway foi configurado para redirecionar chamadas para a instância EC2, garantindo acesso facilitado e organizado aos serviços da aplicação. Essa arquitetura de \textit{cloud} é apresentada na
 Figura~\ref{fig:infra-api}.
@@ -64,9 +64,9 @@ Figura~\ref{fig:infra-api}.
   \label{fig:infra-api}
 \end{figure}
 
-O \textit{deploy} da API ocorre automaticamente após um \textit{commit} na \textit{branch} “main” do repositório \textit{backend}. Um \textit{runner} do GitLab é acionado na própria instância EC2, responsável por executar os testes e aplicar as migrações do \textit{Prisma} \ac{orm} no banco de dados do Supabase. Em seguida, o \textit{runner} realiza o \textit{build} da imagem atualizada da API, finaliza o contêiner que estava em execução e inicia outro com a imagem recém-criada.
+O \textit{deploy} da API ocorria automaticamente após um \textit{commit} na \textit{branch} “main” do repositório \textit{backend}. Um \textit{runner} do GitLab era acionado na própria instância EC2, responsável por executar os testes e aplicar as migrações do \textit{Prisma} \ac{orm} no banco de dados do Supabase. Em seguida, o \textit{runner} realizava o \textit{build} da imagem atualizada da API, finalizava o contêiner que estava em execução e iniciava outro com a imagem recém-criada.
 
-O \textit{deploy} do \textit{frontend} também utiliza esse \textit{runner} na EC2 para criar a \ac{apk} e a \ac{ipa}. O \textit{runner} envia esses arquivos para uma pasta de versões no S3, onde ficam disponíveis para download. As Figuras~\ref{fig:infra-api-deploy} e~\ref{fig:infra-front-deploy}
+O \textit{deploy} do \textit{frontend} também utilizava esse \textit{runner} na EC2 para criar a \ac{apk} e a \ac{ipa}. O \textit{runner} enviava esses arquivos para uma pasta de versões no S3, onde ficavam disponíveis para download. As Figuras~\ref{fig:infra-api-deploy} e~\ref{fig:infra-front-deploy}
 ilustram o fluxo de \textit{deploy} do \textit{backend} e do
 \textit{frontend}, respectivamente.
 

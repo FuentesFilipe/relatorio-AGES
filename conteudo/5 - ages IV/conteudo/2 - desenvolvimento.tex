@@ -3,34 +3,34 @@
 \subsection{Repositório do Código Fonte do Projeto}
 O projeto foi organizado em três repositórios, separando a documentação dos
 códigos responsáveis pela interface e pela lógica de negócio da aplicação. Essa
-estrutura permite manter os artefatos do projeto acessíveis de acordo com sua
-finalidade e facilita o trabalho paralelo das equipes.
+estrutura permitiu manter os artefatos do projeto acessíveis de acordo com sua
+finalidade e facilitou o trabalho paralelo das equipes.
 
-O repositório \textit{Wiki} reúne a documentação do projeto e está disponível em:
+O repositório \textit{Wiki} reuniu a documentação do projeto e está disponível em:
 \url{https://tools.ages.pucrs.br/2026-2/2lm-4lm/seniors-empregabilidade/seniors-empregabilidade-wiki}.
 
-O repositório \textit{frontend} concentra o código da interface da plataforma,
+O repositório \textit{frontend} concentrou o código da interface da plataforma,
 acessível em:
 \url{https://tools.ages.pucrs.br/2026-2/2lm-4lm/seniors-empregabilidade/seniors-empregabilidade-frontend}.
 
-Por sua vez, o repositório \textit{backend} contém o código responsável pela
+Por sua vez, o repositório \textit{backend} continha o código responsável pela
 lógica de negócio e pela comunicação com os demais serviços da aplicação. Ele está
 disponível em:
 \url{https://tools.ages.pucrs.br/2026-2/2lm-4lm/seniors-empregabilidade/seniors-empregabilidade-backend}.
 
 \subsection{Banco de Dados Utilizado}\label{subsec:seniors-banco}
 Para a persistência dos dados da plataforma, foi definido o PostgreSQL como
-Sistema de Gerenciamento de Banco de Dados. A modelagem organiza as informações em
+Sistema de Gerenciamento de Banco de Dados. A modelagem organizou as informações em
 quatro domínios: identidade dos usuários, perfis e currículos dos candidatos,
-empresas e vagas, e recrutamento e suporte. Dessa forma, o modelo atende aos três
+empresas e vagas, e recrutamento e suporte. Dessa forma, o modelo contemplou aos três
 tipos de usuário previstos para a plataforma: candidato, empresa e administrador.
 
-O fluxo central relaciona o currículo do candidato às vagas publicadas pelas
-empresas. Cada candidato possui um currículo, que pode registrar experiências,
-formações, certificações, idiomas e habilidades. As vagas também são associadas a
-habilidades e podem receber candidaturas ativas ou automáticas. Além disso, o
-modelo prevê o cadastro de cursos e oportunidades de capacitação, vinculados às
-habilidades que desenvolvem.
+O fluxo central relacionava o currículo do candidato às vagas publicadas pelas
+empresas. Cada candidato possuía um currículo, que podia registrar experiências,
+formações, certificações, idiomas e habilidades. As vagas também eram associadas a
+habilidades e podiam receber candidaturas ativas ou automáticas. Além disso, o
+modelo previa o cadastro de cursos e oportunidades de capacitação, vinculados às
+habilidades que desenvolviam.
 
 Conforme apresentado na Figura~\ref{fig:db-concept-seniors}, o modelo conceitual
 representa as entidades e os relacionamentos que sustentam esse fluxo. A
@@ -54,11 +54,11 @@ Figura~\ref{fig:db-logic-seniors} apresenta o modelo lógico correspondente.
   \label{fig:db-logic-seniors}
 \end{figure}
 
-Entre as decisões de modelagem, destacam-se o uso de \acp{uuid} como chaves primárias,
+Entre as decisões de modelagem, destacaram-se o uso de \acp{uuid} como chaves primárias,
 a separação dos perfis de candidato, empresa e administrador a partir de uma
 entidade comum de usuário e o emprego de tabelas associativas para as relações
 muitos-para-muitos entre currículos, vagas, cursos e habilidades. O modelo também
-prevê restrições de integridade, como validações para \ac{cpf}, \ac{cnpj} e idade mínima dos
+previa restrições de integridade, como validações para \ac{cpf}, \ac{cnpj} e idade mínima dos
 candidatos, bem como a exclusão lógica dos registros para preservar o histórico.
 
 A documentação detalhada, incluindo o dicionário de dados e as decisões de
@@ -66,8 +66,8 @@ modelagem, está disponível na \textit{Wiki} do projeto em:
 \url{https://tools.ages.pucrs.br/2026-2/2lm-4lm/seniors-empregabilidade/seniors-empregabilidade-wiki/-/wikis/Banco%20de%20Dados}.
 
 \subsection{Arquitetura Utilizada}\label{subsec:seniors-arquitetura}
-A arquitetura definida para o projeto utiliza serviços da AWS, concentrados
-na região \textit{us-east-1} e em uma única VPC. O desenho prioriza serviços
+A arquitetura definida para o projeto utilizou serviços da AWS, concentrados
+na região \textit{us-east-1} e em uma única VPC. O desenho priorizou serviços
 gerenciados, mantendo em instância dedicada apenas a API da aplicação. A interface
 Web foi hospedada no AWS Amplify, e a autenticação dos usuários foi centralizada no
 Amazon Cognito. O planejamento original também previa a disponibilização por meio
@@ -83,20 +83,20 @@ próprio. A estrutura é apresentada na Figura~\ref{fig:infra-seniors}.
   \label{fig:infra-seniors}
 \end{figure}
 
-O \textit{backend} executa uma API FastAPI em um contêiner Docker hospedado em uma
-instância EC2, posicionada em uma sub-rede pública. A API valida os tokens
-emitidos pelo Cognito, comunica-se com o banco PostgreSQL hospedado no Amazon \ac{rds},
-em sub-rede privada, e utiliza o Amazon S3 para o armazenamento de arquivos da
-aplicação. A separação entre as sub-redes e os grupos de segurança restringe o
+O \textit{backend} executava uma API FastAPI em um contêiner Docker hospedado em uma
+instância EC2, posicionada em uma sub-rede pública. A API validava os tokens
+emitidos pelo Cognito, comunicava-se com o banco PostgreSQL hospedado no Amazon \ac{rds},
+em sub-rede privada, e utilizava o Amazon S3 para o armazenamento de arquivos da
+aplicação. A separação entre as sub-redes e os grupos de segurança restringia o
 acesso ao banco de dados à própria API. O envio de arquivos de currículo não foi
 implementado, pois essa funcionalidade foi retirada do escopo em acordo com as
 \textit{stakeholders}.
 
 O fluxo de CI/CD foi separado para os dois repositórios de código. Os
-\textit{pull requests} são validados pelo GitHub Actions. Após a integração na
-\textit{branch} de produção, o AWS CodeBuild constrói a imagem Docker da API,
-publica-a no Amazon \ac{ecr} e solicita a atualização da instância EC2. Em paralelo, o
-AWS Amplify realiza o \textit{build} e a publicação do \textit{frontend}.
+\textit{pull requests} eram validados pelo GitHub Actions. Após a integração na
+\textit{branch} de produção, o AWS CodeBuild construía a imagem Docker da API,
+publicava-a no Amazon \ac{ecr} e solicitava a atualização da instância EC2. Em paralelo, o
+AWS Amplify realizava o \textit{build} e a publicação do \textit{frontend}.
 
 A infraestrutura foi implantada no início da \textit{Sprint} 2, sob responsabilidade
 principal do colega AGES III Leonardo Dondoni, e permaneceu estável durante o
@@ -113,7 +113,7 @@ arquitetura, está disponível na \textit{Wiki} do projeto em:
 \subsection{Protótipos das Telas Desenvolvidas}
 A equipe iniciou a prototipação das telas no Figma \cite{figma-design} e,
 posteriormente, utilizou o Claude Design \cite{claude-design} para elaborar o
-protótipo final e as referências visuais das telas. Esse protótipo representa
+protótipo final e as referências visuais das telas. Esse protótipo representava
 os principais fluxos previstos para os três perfis de usuário: candidatos,
 empresas e administradores. As telas foram organizadas por jornada, abrangendo o acesso à
 plataforma, a busca por oportunidades, o gerenciamento de vagas e a
@@ -131,7 +131,7 @@ candidato e empresa, são apresentadas na Figura~\ref{fig:prototipo-acesso}.
   \label{fig:prototipo-acesso}
 \end{figure}
 
-Para o perfil de candidato, os protótipos contemplam a página inicial, as
+Para o perfil de candidato, os protótipos contemplavam a página inicial, as
 candidaturas, a busca por vagas e as oportunidades de capacitação, conforme a
 Figura~\ref{fig:prototipo-candidato-navegacao}. Os detalhes de uma vaga, as
 orientações de uso e as telas de perfil e edição de perfil são apresentados na
@@ -158,7 +158,7 @@ Figura~\ref{fig:prototipo-candidato-perfil}.
 As Figuras~\ref{fig:prototipo-empresa-vagas},
 \ref{fig:prototipo-empresa-candidatos} e
 \ref{fig:prototipo-empresa-perfil} apresentam as telas destinadas às empresas.
-Elas abrangem a visualização, criação e edição de vagas, o acompanhamento de
+Elas abrangiam a visualização, criação e edição de vagas, o acompanhamento de
 candidatos e o gerenciamento do perfil empresarial.
 
 \begin{figure}[H]
@@ -188,7 +188,7 @@ candidatos e o gerenciamento do perfil empresarial.
   \label{fig:prototipo-empresa-perfil}
 \end{figure}
 
-Por fim, os protótipos administrativos contemplam relatórios, curadoria de
+Por fim, os protótipos administrativos contemplavam relatórios, curadoria de
 empresas e candidatos e o gerenciamento de oportunidades de capacitação. Esses
 fluxos são apresentados nas Figuras~\ref{fig:prototipo-admin-empresas},
 \ref{fig:prototipo-admin-candidatos} e
@@ -228,26 +228,26 @@ O protótipo interativo está disponível em:
 A definição tecnológica do projeto foi organizada em camadas, de acordo com as
 responsabilidades do \textit{frontend}, do \textit{backend}, da persistência de
 dados e da infraestrutura. No \textit{frontend}, foi adotado o React para a
-construção da interface. O TanStack Router é utilizado para estruturar a navegação
-entre as telas, enquanto o TanStack Query concentra as requisições e o
+construção da interface. O TanStack Router foi utilizado para estruturar a navegação
+entre as telas, enquanto o TanStack Query concentrou as requisições e o
 gerenciamento do estado assíncrono associado aos dados da API
 \cite{react,tanstack-router,tanstack-query}.
 
-No \textit{backend}, a aplicação utiliza Python e FastAPI para a implementação da
-API. O acesso ao banco de dados é realizado pelo SQLAlchemy, empregado como ORM,
-e o Alembic é responsável pelo controle das migrações do esquema de dados
+No \textit{backend}, a aplicação utilizou Python e FastAPI para a implementação da
+API. O acesso ao banco de dados foi realizado pelo SQLAlchemy, empregado como ORM,
+e o Alembic ficou responsável pelo controle das migrações do esquema de dados
 \cite{python,fastapi,sqlalchemy,alembic}. O PostgreSQL foi definido como sistema
 gerenciador de banco de dados, conforme apresentado na Subseção~\ref{subsec:seniors-banco}
 \cite{postgresql}.
 
-Para a disponibilização da solução, a infraestrutura implantada utiliza Docker
+Para a disponibilização da solução, a infraestrutura implantada utilizou Docker
 para empacotar a API e serviços da AWS para hospedagem, autenticação, dados,
-armazenamento e automação. Entre os serviços empregados estão AWS Amplify, Amazon
+armazenamento e automação. Entre os serviços empregados estavam AWS Amplify, Amazon
 Cognito, Amazon EC2, Amazon ECR, AWS Secrets Manager, Amazon RDS, Amazon S3,
-Amazon CloudWatch e AWS CodeBuild. O GitHub Actions complementa o fluxo de
+Amazon CloudWatch e AWS CodeBuild. O GitHub Actions complementou o fluxo de
 integração contínua ao validar os \textit{pull requests}. O Amazon Route 53 fazia
 parte do planejamento original, mas não foi utilizado para um domínio próprio na
-entrega. Esses recursos estão detalhados na Subseção~\ref{subsec:seniors-arquitetura} e compõem a
+entrega. Esses recursos estão detalhados na Subseção~\ref{subsec:seniors-arquitetura} e compuseram a
 infraestrutura do projeto \cite{docker,aws-docs,github-actions}.
 
 Para a organização do trabalho, a equipe utilizou o Notion para registrar as

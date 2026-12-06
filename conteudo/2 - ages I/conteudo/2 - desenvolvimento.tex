@@ -42,8 +42,8 @@ Figura~\ref{fig:db-schema} mostra o esquema lógico final.
 \end{figure}
 
 \subsection{Arquitetura Utilizada}
-A modelagem da arquitetura segue o modelo cliente-servidor em camadas: os
-clientes requisitam serviços ou recursos, e os servidores respondem a essas
+A modelagem da arquitetura seguiu o modelo cliente-servidor em camadas: os
+clientes requisitavam serviços ou recursos, e os servidores respondiam a essas
 requisições. A Figura~\ref{fig:components-arch} apresenta os componentes do
 modelo idealizado.
 
@@ -57,12 +57,11 @@ modelo idealizado.
     \label{fig:components-arch}
 \end{figure}
 
-Na parte do servidor, a aplicação e o serviço de autenticação expõem
-\acp{api}.
+No servidor, a aplicação e o serviço de autenticação expunham \acp{api}.
 
-O padrão adotado foi o \ac{rest}. As interfaces se comunicam com seus
+O padrão adotado foi o \ac{rest}. As interfaces se comunicavam com seus
 respectivos recursos, como o banco de dados e o serviço de autenticação. Os
-clientes móveis e Web enviam requisições a esse servidor.
+clientes móveis e Web enviavam requisições a esse servidor.
 
 \subsection{Protótipos das Telas Desenvolvidas}
 Os primeiros \textit{mockups} do aplicativo móvel foram elaborados no Figma

@@ -44,7 +44,7 @@ O esquema lógico inicial, proposto pelos AGES II e apresentado na Figura~\ref{f
   \label{fig:db-logic-wecon}
 \end{figure}
 
-O modelo final ficou organizado em seis tabelas principais. A tabela \textit{users} armazena os usuários e seus papéis no sistema, enquanto \textit{surveys} reúne os questionários, seus metadados, o responsável por sua criação e a estrutura do fluxo em JSON. A relação de colaboração entre usuários e questionários é mantida por \textit{users\_surveys}. As tabelas \textit{survey\_elements} e \textit{options} representam, respectivamente, os elementos que compõem um questionário e as opções vinculadas a eles. Por fim, \textit{survey\_answers} associa as respostas ao questionário, ao elemento respondido e, quando aplicável, à opção escolhida, permitindo também o armazenamento de respostas textuais.
+O modelo final ficou organizado em seis tabelas principais. A tabela \textit{users} armazenava os usuários e seus papéis no sistema, enquanto \textit{surveys} reunia os questionários, seus metadados, o responsável por sua criação e a estrutura do fluxo em JSON. A relação de colaboração entre usuários e questionários era mantida por \textit{users\_surveys}. As tabelas \textit{survey\_elements} e \textit{options} representavam, respectivamente, os elementos que compunham um questionário e as opções vinculadas a eles. Por fim, \textit{survey\_answers} vinculava cada resposta ao questionário e ao elemento respondido. Também registrava a opção escolhida, quando aplicável, e permitia armazenar respostas textuais.
 
 A documentação detalhada do banco de dados está disponível em: \url{https://tools.ages.pucrs.br/weconecta-plataforma-digital-para-question-rios-de-sa-de/wiki/-/wikis/banco_dados}.
 
